@@ -49,12 +49,28 @@ Na primeira vez ele baixa tudo (entre 4 e 10 GB, dependendo da máquina). Se a i
 Para forçar uma versão: `gemma.ps1 -Quant Q3_K_M` ou `QUANT=Q3_K_M ./gemma.sh`.
 Outras opções: contexto (`-Ctx` / `CTX=`), threads (`-Threads` / `THREADS=`) e porta (`-Port` / `PORT=`).
 
-## Velocidade esperada
+## Tempo de resposta por quantidade de RAM
 
-Na CPU, um notebook comum gera algo entre 2 e 6 palavras por segundo. Para ficar mais rápido:
+Medido num notebook com i5-13420H e 16 GB de RAM, só na CPU: **1,9 tokens/s** gerando e **4,5 tokens/s** lendo o prompt.
+As outras linhas são **estimativas** para um notebook parecido. Elas partem dessa medição, porque, na CPU, a velocidade cai na mesma proporção em que o modelo cresce: ele é lido inteiro da memória a cada token.
 
-- feche o navegador e outros programas pesados;
-- deixe o notebook na tomada, no modo de desempenho máximo.
+| RAM do PC | Versão | Tamanho | Tokens/s (geração) | Resposta de ~150 palavras (200 tokens) |
+|---|---|---|---|---|
+| 24 GB ou mais | Q6_K | 9,8 GB | ~1,4 (estimado) | ~2 min 25 s |
+| 20 GB | Q5_K_M | 8,4 GB | ~1,6 (estimado) | ~2 min 05 s |
+| 14 a 16 GB | QAT Q4 | 7,0 GB | **1,9 (medido)** | **~1 min 45 s** |
+| 10 a 12 GB | Q3_K_M | 5,7 GB | ~2,3 (estimado) | ~1 min 27 s |
+| 8 GB | IQ2_M | 4,2 GB | ~3,2 (estimado) | ~1 min 03 s |
+| menos de 8 GB | IQ2_M | 4,2 GB | menos de 0,5 (lê do disco) | mais de 7 min |
+
+Para ler a tabela:
+
+- Mais RAM dá **mais qualidade**, não mais velocidade: o script escolhe uma versão maior, e quanto maior a versão, mais devagar ela gera.
+- O que mais muda a velocidade é a **memória** do PC. Um desktop com DDR5 em dual channel pode ser 2 a 3 vezes mais rápido que um notebook.
+- O Gemma 4 "pensa" antes de responder (`[Start thinking]`). Esse pensamento também gera tokens, então a resposta completa pode levar 2 a 4 vezes o tempo da tabela.
+- Para ficar mais rápido: feche o navegador e outros programas pesados (incluindo o Ollama), deixe o notebook na tomada e no modo de desempenho máximo.
+
+Mediu no seu PC? Abra uma issue com a CPU, a RAM e os números de `[ Prompt | Generation ]` que aparecem no chat, para a tabela ficar mais precisa.
 
 ## Como funciona
 

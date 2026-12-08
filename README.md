@@ -55,7 +55,7 @@ Outras opções: contexto (`-Ctx` / `CTX=`), threads (`-Threads` / `THREADS=`) e
 ## Tempo de resposta por quantidade de RAM
 
 Medido num notebook com i5-13420H e 16 GB de RAM, só na CPU: **1,9 tokens/s** gerando e **4,5 tokens/s** lendo o prompt.
-As outras linhas são **estimativas** para um notebook parecido. Elas partem dessa medição, porque, na CPU, a velocidade cai na mesma proporção em que o modelo cresce: ele é lido inteiro da memória a cada token.
+As linhas do 12B marcadas como estimativa partem dessa medição, porque, na CPU, a velocidade cai na mesma proporção em que o modelo cresce: ele é lido inteiro da memória a cada token. O E4B e o E2B foram medidos no mesmo notebook. Eles são mais rápidos do que o tamanho do arquivo sugere, porque boa parte do arquivo é uma tabela da qual só uma linha é lida por token.
 
 | RAM do PC | Versão | Tamanho | Tokens/s (geração) | Resposta de ~150 palavras (200 tokens) |
 |---|---|---|---|---|
@@ -64,14 +64,15 @@ As outras linhas são **estimativas** para um notebook parecido. Elas partem des
 | 14 a 16 GB | QAT Q4 | 7,0 GB | **1,9 (medido)** | **~1 min 45 s** |
 | 10 a 12 GB | Q3_K_M | 5,7 GB | ~2,3 (estimado) | ~1 min 27 s |
 | 8 GB | IQ2_M | 4,2 GB | ~3,2 (estimado) | ~1 min 03 s |
-| menos de 8 GB | Gemma 4 E2B | 3,4 GB | ~4 (estimado) | ~50 s |
+| 8 GB (modelo médio) | Gemma 4 E4B | 5,2 GB | **6,3 (medido)** | **~32 s** |
+| menos de 8 GB | Gemma 4 E2B | 3,4 GB | **12,7 (medido)** | **~16 s** |
 
 Para ler a tabela:
 
 - Mais RAM dá **mais qualidade**, não mais velocidade: o script escolhe uma versão maior, e quanto maior a versão, mais devagar ela gera.
 - O que mais muda a velocidade é a **memória** do PC. Um desktop com DDR5 em dual channel pode ser 2 a 3 vezes mais rápido que um notebook.
 - O Gemma 4 "pensa" antes de responder (`[Start thinking]`). Esse pensamento também gera tokens, então a resposta completa pode levar 2 a 4 vezes o tempo da tabela.
-- Para ficar mais rápido: feche o navegador e outros programas pesados (incluindo o Ollama), deixe o notebook na tomada e no modo de desempenho máximo.
+- Para ficar mais rápido: feche o navegador e outros programas pesados, deixe o notebook na tomada e no modo de desempenho máximo.
 
 Mediu no seu PC? Abra uma issue com a CPU, a RAM e os números de `[ Prompt | Generation ]` que aparecem no chat, para a tabela ficar mais precisa.
 

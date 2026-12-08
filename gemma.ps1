@@ -5,7 +5,7 @@
     .\gemma.ps1                 # instala (se precisar) e abre o chat no terminal
     .\gemma.ps1 server          # sobe a interface web + API em http://localhost:8080
     .\gemma.ps1 info            # mostra o que foi detectado na maquina
-    .\gemma.ps1 -Quant Q3_K_M   # forca uma versao especifica do modelo
+    .\gemma.ps1 -Quant Q3_K_M   # forca uma versao especifica (Q6_K, Q5_K_M, QAT_Q4, Q3_K_M, IQ2_M, E4B, E2B)
 
   Instalacao em uma linha (sem baixar o repositorio):
     irm https://raw.githubusercontent.com/OpenWorld-lab/Open-Gemma4/main/gemma.ps1 | iex
@@ -31,7 +31,9 @@ $Models = @(
     @{ Name = 'Q5_K_M'; Repo = 'unsloth/gemma-4-12b-it-GGUF';         File = 'gemma-4-12b-it-Q5_K_M.gguf';   SizeGB = 8.4; MinRamGB = 20 },
     @{ Name = 'QAT_Q4'; Repo = 'google/gemma-4-12B-it-qat-q4_0-gguf'; File = 'gemma-4-12b-it-qat-q4_0.gguf'; SizeGB = 7.0; MinRamGB = 14 },
     @{ Name = 'Q3_K_M'; Repo = 'unsloth/gemma-4-12b-it-GGUF';         File = 'gemma-4-12b-it-Q3_K_M.gguf';   SizeGB = 5.7; MinRamGB = 10 },
-    @{ Name = 'IQ2_M';  Repo = 'unsloth/gemma-4-12b-it-GGUF';         File = 'gemma-4-12b-it-UD-IQ2_M.gguf'; SizeGB = 4.2; MinRamGB = 0 }
+    @{ Name = 'IQ2_M';  Repo = 'unsloth/gemma-4-12b-it-GGUF';         File = 'gemma-4-12b-it-UD-IQ2_M.gguf'; SizeGB = 4.2; MinRamGB = 8 },
+    @{ Name = 'E4B';    Repo = 'google/gemma-4-E4B-it-qat-q4_0-gguf';  File = 'gemma-4-E4B_q4_0-it.gguf';     SizeGB = 5.2; MinRamGB = 99 },
+    @{ Name = 'E2B';    Repo = 'google/gemma-4-E2B-it-qat-q4_0-gguf';  File = 'gemma-4-E2B_q4_0-it.gguf';     SizeGB = 3.4; MinRamGB = 0 }
 )
 
 # Pasta de instalacao: ao lado do script, ou ~/open-gemma4 quando rodado via "irm | iex".
@@ -72,7 +74,7 @@ Say "CPU: $CpuName ($Cores nucleos, $Arch)"
 Say "RAM: $RamGB GB | Disco livre: $FreeDiskGB GB"
 Say "Modelo escolhido: Gemma 4 12B $($Model.Name) (~$($Model.SizeGB) GB) | contexto $Ctx | $Threads threads"
 if ($RamGB -lt 8) {
-    Warn "Menos de 8 GB de RAM: vai rodar, mas lendo parte do modelo do disco. Espere algo bem lento."
+    Warn "Menos de 8 GB de RAM: escolhi o Gemma 4 E2B, a versao pequena, para caber na memoria."
 }
 if ($Mode -eq 'info') { return }
 

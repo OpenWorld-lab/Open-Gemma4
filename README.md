@@ -44,9 +44,12 @@ Na primeira vez ele baixa tudo (entre 4 e 10 GB, dependendo da máquina). Se a i
 | 20 GB | Q5_K_M | 8,4 GB | ótima |
 | 14 GB | QAT Q4 (oficial do Google) | 7,0 GB | muito boa |
 | 10 GB | Q3_K_M | 5,7 GB | boa |
-| menos de 10 GB | IQ2_M | 4,2 GB | ok; com menos de 8 GB fica bem lento |
+| 8 a 10 GB | IQ2_M | 4,2 GB | ok |
+| menos de 8 GB | Gemma 4 E2B (modelo menor, oficial do Google) | 3,4 GB | boa para o tamanho |
 
-Para forçar uma versão: `gemma.ps1 -Quant Q3_K_M` ou `QUANT=Q3_K_M ./gemma.sh`.
+Também dá para escolher o **Gemma 4 E4B** (5,2 GB), o irmão médio: `gemma.ps1 -Quant E4B` ou `QUANT=E4B ./gemma.sh`.
+
+Para forçar uma versão: `gemma.ps1 -Quant Q3_K_M` ou `QUANT=Q3_K_M ./gemma.sh` (opções: Q6_K, Q5_K_M, QAT_Q4, Q3_K_M, IQ2_M, E4B, E2B).
 Outras opções: contexto (`-Ctx` / `CTX=`), threads (`-Threads` / `THREADS=`) e porta (`-Port` / `PORT=`).
 
 ## Tempo de resposta por quantidade de RAM
@@ -61,7 +64,7 @@ As outras linhas são **estimativas** para um notebook parecido. Elas partem des
 | 14 a 16 GB | QAT Q4 | 7,0 GB | **1,9 (medido)** | **~1 min 45 s** |
 | 10 a 12 GB | Q3_K_M | 5,7 GB | ~2,3 (estimado) | ~1 min 27 s |
 | 8 GB | IQ2_M | 4,2 GB | ~3,2 (estimado) | ~1 min 03 s |
-| menos de 8 GB | IQ2_M | 4,2 GB | menos de 0,5 (lê do disco) | mais de 7 min |
+| menos de 8 GB | Gemma 4 E2B | 3,4 GB | ~4 (estimado) | ~50 s |
 
 Para ler a tabela:
 

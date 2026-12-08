@@ -22,7 +22,9 @@ Q6_K|unsloth/gemma-4-12b-it-GGUF|gemma-4-12b-it-Q6_K.gguf|9.8|24
 Q5_K_M|unsloth/gemma-4-12b-it-GGUF|gemma-4-12b-it-Q5_K_M.gguf|8.4|20
 QAT_Q4|google/gemma-4-12B-it-qat-q4_0-gguf|gemma-4-12b-it-qat-q4_0.gguf|7.0|14
 Q3_K_M|unsloth/gemma-4-12b-it-GGUF|gemma-4-12b-it-Q3_K_M.gguf|5.7|10
-IQ2_M|unsloth/gemma-4-12b-it-GGUF|gemma-4-12b-it-UD-IQ2_M.gguf|4.2|0
+IQ2_M|unsloth/gemma-4-12b-it-GGUF|gemma-4-12b-it-UD-IQ2_M.gguf|4.2|8
+E4B|google/gemma-4-E4B-it-qat-q4_0-gguf|gemma-4-E4B_q4_0-it.gguf|5.2|99
+E2B|google/gemma-4-E2B-it-qat-q4_0-gguf|gemma-4-E2B_q4_0-it.gguf|3.4|0
 "
 
 # Pasta de instalacao: ao lado do script, ou ~/open-gemma4 quando rodado via "curl | bash".
@@ -74,7 +76,7 @@ while IFS='|' read -r name repo file size minram; do
     pick="$name|$repo|$file|$size"; break
   fi
 done <<< "$MODELS"
-[ -n "$pick" ] || die "Quant desconhecido: ${QUANT:-}. Opcoes: Q6_K, Q5_K_M, QAT_Q4, Q3_K_M, IQ2_M"
+[ -n "$pick" ] || die "Quant desconhecido: ${QUANT:-}. Opcoes: Q6_K, Q5_K_M, QAT_Q4, Q3_K_M, IQ2_M, E4B, E2B"
 IFS='|' read -r M_NAME M_REPO M_FILE M_SIZE <<< "$pick"
 
 THREADS="${THREADS:-$CORES}"
@@ -85,7 +87,7 @@ fi
 say "CPU: $CPU_NAME ($CORES nucleos, $OS $ARCH)"
 say "RAM: $RAM_GB GB | Disco livre: $FREE_GB GB"
 say "Modelo escolhido: Gemma 4 12B $M_NAME (~$M_SIZE GB) | contexto $CTX | $THREADS threads"
-[ "$RAM_INT" -lt 8 ] && warn "Menos de 8 GB de RAM: vai rodar, mas lendo parte do modelo do disco. Espere algo bem lento."
+[ "$RAM_INT" -lt 8 ] && warn "Menos de 8 GB de RAM: escolhi o Gemma 4 E2B, a versao pequena, para caber na memoria."
 [ "$MODE" = "info" ] && exit 0
 
 # ---------- llama.cpp ----------
